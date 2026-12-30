@@ -23,3 +23,8 @@ output "storage_account_primary_connection_string" {
   value       = azurerm_storage_account.this.primary_connection_string
   sensitive   = true
 }
+
+output "function_app_principal_id" {
+  description = "The principal ID of the Function App's managed identity"
+  value       = azurerm_function_app_flex_consumption.this.identity[0].principal_id
+}
