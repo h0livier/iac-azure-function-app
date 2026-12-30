@@ -21,10 +21,10 @@ resource "azurerm_service_plan" "this" {
 }
 
 resource "azurerm_function_app_flex_consumption" "this" {
-  name                       = var.function_app_name
-  resource_group_name        = var.resource_group_data.name
-  location                   = var.resource_group_data.location
-  service_plan_id            = azurerm_service_plan.this.id
+  name                = var.function_app_name
+  resource_group_name = var.resource_group_data.name
+  location            = var.resource_group_data.location
+  service_plan_id     = azurerm_service_plan.this.id
 
   storage_container_type      = "blobContainer"
   storage_container_endpoint  = "${azurerm_storage_account.this.primary_blob_endpoint}${azurerm_storage_container.this.name}"
